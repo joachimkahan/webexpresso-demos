@@ -1,0 +1,15 @@
+/* Signature : la mise en page et le cadran viennent du socle (piece-plein.css) ; il ne reste ici que la toile. Le glisser horizontal tourne
+   le couteau ; au doigt, la page défile toujours (pan-y). */
+@layer signature {
+    [data-piece] .piece-signature { overflow: clip; }
+
+    [data-piece] .piece-signature-toile {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        touch-action: pan-y;
+        cursor: grab;
+    }
+
+    [data-piece] .piece-signature-toile[data-saisi] { cursor: grabbing; }
+}

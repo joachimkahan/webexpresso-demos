@@ -1,0 +1,399 @@
+/* Signature de La Haute Cabane : scène en calques (D-591). La mise en page, les cases (l'heure, le temps) et leurs phrases viennent du
+   socle (piece-cases.css, content.commande « reglages ») ; il reste ici la toile et ce qui se pose dessus (titre dessiné dans le ciel,
+   maison et fenêtres à toucher, pause), la vue des chambres dans la fiche et ses boutons. Au doigt, la page défile toujours : seuls
+   l'appui et le glisser horizontal vont aux plans. */
+@property --zx {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --zy {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --zl {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --zh {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@layer signature {
+    /* ── la toile : sous l'image de secours jusqu'à ce que la scène soit prête, puis fondue par-dessus ── */
+    [data-piece] .calques-cadre {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 0;
+    }
+
+    [data-piece] .calques-toile {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        opacity: 0;
+        cursor: default;
+        touch-action: pan-y;
+        transition: opacity 700ms var(--ease-out);
+    }
+
+    [data-piece] .calques-cadre[data-pret] .calques-toile {
+        opacity: 1;
+    }
+
+    /* ── le titre : un vrai titre dans la fiche ; la scène le dessine dans le ciel (les sommets passent devant). Ce calque ne sert qu'à
+       mesurer où l'écrire : transparent, ignoré des lecteurs d'écran ── */
+    [data-piece] .calques-titre {
+        position: absolute;
+        inset-block-start: 14.6%;
+        inset-inline: clamp(1.25rem, 5vw, 2.75rem);
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: min(7.3vw, 15svh);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        text-align: center;
+        color: transparent;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    [data-piece] .calques-titre > span {
+        display: inline-block;
+        white-space: pre;
+    }
+
+    /* une fois la scène prête, le titre de la fiche n'est plus que pour la lecture à voix haute : le même texte est dans le ciel */
+    [data-piece][data-signature="prete"] .section-title {
+        position: absolute;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    /* ── la maison et ses fenêtres se touchent directement dans la scène (la souris, le doigt) ; le clavier a les vrais boutons ── */
+    [data-piece] .calques-maison,
+    [data-piece] .calques-fenetre {
+        position: absolute;
+        z-index: 2;
+        inset: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-piece] .calques-maison {
+        inset-inline-start: var(--zx);
+        inset-block-start: var(--zy);
+        inline-size: var(--zl);
+        block-size: var(--zh);
+    }
+
+    [data-piece] .calques-fenetre {
+        inset-inline-start: var(--zx);
+        inset-block-start: var(--zy);
+        inline-size: 88px;
+        block-size: 72px;
+        translate: -50% -50%;
+    }
+
+    [data-piece][data-lieu="pres"] .calques-maison,
+    [data-piece][data-lieu="dehors"] .calques-fenetre {
+        display: none;
+    }
+
+    /* ── le mouvement d'ambiance (brume, neige) a son bouton de pause ── */
+    [data-piece] .calques-pause {
+        position: absolute;
+        z-index: 3;
+        inset-block-end: 1rem;
+        inset-inline-end: 1rem;
+        display: grid;
+        place-items: center;
+        inline-size: 44px;
+        block-size: 44px;
+        padding: 0;
+        border: 1px solid color-mix(in oklab, var(--color-text-main) 35%, transparent);
+        border-radius: 50%;
+        background: color-mix(in oklab, var(--color-bg) 62%, transparent);
+        color: var(--color-text-main);
+        cursor: pointer;
+    }
+
+    [data-piece] .calques-pause[hidden] {
+        display: none;
+    }
+
+    /* l'icône est dessinée en CSS : deux barres, ou un triangle quand le mouvement est en pause */
+    [data-piece] .calques-pause::before {
+        content: "";
+        display: block;
+        inline-size: 14px;
+        block-size: 14px;
+        background: currentColor;
+        clip-path: polygon(10% 0, 38% 0, 38% 100%, 10% 100%, 10% 0, 62% 0, 90% 0, 90% 100%, 62% 100%, 62% 0);
+    }
+
+    [data-piece] .calques-pause[aria-pressed="true"]::before {
+        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
+    }
+
+    [data-piece] .calques-pause:active {
+        transform: scale(0.96);
+    }
+
+    [data-piece] .calques-pause:focus-visible {
+        outline: 2px solid var(--color-text-main);
+        outline-offset: 3px;
+    }
+
+    /* ── la fiche : la case « en ce moment », le bouton vers les chambres, la vue des chambres ── */
+    [data-piece] .piece-case-ici {
+        position: relative;
+        display: block;
+        font-size: 0.8rem;
+        color: var(--color-text-muted);
+        pointer-events: none;
+        transition: color 260ms linear 130ms;
+    }
+
+    [data-piece] .piece-case[data-actif] .piece-case-ici {
+        color: var(--color-bg);
+    }
+
+    [data-piece] .piece-bouton {
+        display: inline-grid;
+        place-items: center;
+        justify-self: start;
+        align-self: start;
+        min-block-size: 48px;
+        padding: 0.5rem 1.35rem;
+        border: 1px solid var(--color-text-main);
+        border-radius: 0;
+        background: none;
+        color: var(--color-text-main);
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease, transform 120ms var(--ease-out);
+    }
+
+    [data-piece] .piece-bouton-plein {
+        border-color: var(--case-active);
+        background: var(--case-active);
+        color: var(--color-bg);
+    }
+
+    [data-piece] .piece-bouton:active {
+        transform: scale(0.985);
+    }
+
+    [data-piece] .piece-bouton:focus-visible {
+        outline: 2px solid var(--color-text-main);
+        outline-offset: 3px;
+    }
+
+    [data-piece] .piece-pres {
+        display: none;
+        gap: 1.1rem;
+        align-content: start;
+    }
+
+    [data-piece][data-lieu="pres"] .piece-pres {
+        display: grid;
+        animation: piece-pres-entree 360ms var(--ease-out) backwards;
+    }
+
+    /* devant la maison : les réglages de la lumière et le texte cèdent la place aux chambres */
+    [data-piece][data-lieu="pres"] .piece-texte,
+    [data-piece][data-lieu="pres"] .piece-cases:not([data-reglage="3"]),
+    [data-piece][data-lieu="pres"] .piece-entrer {
+        display: none;
+    }
+
+    [data-piece] .piece-pres .piece-cases {
+        order: 0;
+    }
+
+    [data-piece] .piece-pres-titre {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    [data-piece] .piece-pres .piece-cases-nom {
+        position: absolute;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    /* les trois chambres : même place l'une sur l'autre, la hauteur ne change jamais */
+    [data-piece] .piece-chambre-pile {
+        display: grid;
+        margin-block-start: 0.65rem;
+        font-size: var(--text-small);
+        color: var(--color-text-muted);
+    }
+
+    [data-piece] .piece-chambre-pile > * {
+        grid-area: 1 / 1;
+        opacity: 0;
+        transition: opacity 160ms linear;
+    }
+
+    [data-piece] .piece-chambre-pile > [data-actif] {
+        opacity: 1;
+        transition: opacity 320ms linear 120ms;
+    }
+
+    [data-piece] .piece-chambre-pile p {
+        max-inline-size: 58ch;
+        margin: 0;
+        text-wrap: pretty;
+    }
+
+    [data-piece] .piece-prix {
+        margin-block-end: 0.35rem;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        line-height: 1.2;
+        color: var(--color-text-main);
+    }
+
+    [data-piece] .piece-detail {
+        margin-block-start: 0.7rem;
+        padding-block-start: 0.7rem;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    [data-piece] .piece-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        [data-piece] .piece-bouton:hover {
+            background: var(--color-text-main);
+            color: var(--color-bg);
+        }
+
+        [data-piece] .piece-bouton-plein:hover {
+            background: color-mix(in oklab, var(--case-active) 82%, var(--color-text-main));
+        }
+
+        [data-piece] .calques-pause:hover {
+            background: color-mix(in oklab, var(--color-bg) 85%, transparent);
+        }
+    }
+
+    /* sans la scène (pas de WebGL2, données économisées, erreur) : le socle remet l'image et la liste des étapes ; rien de la scène ne reste */
+    [data-piece][data-signature="secours"] .calques-cadre,
+    [data-piece][data-signature="secours"] .piece-entrer,
+    [data-piece][data-signature="secours"] .piece-pres {
+        display: none;
+    }
+
+    /* téléphone et tablette : la scène plus haute, le titre sur deux lignes dans le ciel, les vues de la fiche sous la scène */
+    @media (max-width: 1024px) {
+        [data-piece] .piece-scene {
+            block-size: max(58svh, 22rem);
+        }
+
+        [data-piece] .piece-entrer,
+        [data-piece] .piece-pres {
+            order: 2;
+            margin-inline: clamp(1.25rem, 5vw, 2.75rem);
+        }
+
+        [data-piece] .piece-entrer {
+            margin-block: 0.5rem 2.25rem;
+        }
+
+        [data-piece] .piece-pres {
+            margin-block: 0 2.25rem;
+        }
+    }
+
+    @media (max-width: 760px) {
+        [data-piece] .calques-titre {
+            inset-block-start: 10%;
+            font-size: min(11.4vw, 6.6svh);
+        }
+
+        [data-piece] .calques-titre > span {
+            display: block;
+            inline-size: max-content;
+            margin-inline: auto;
+        }
+
+        [data-piece] .calques-fenetre {
+            inline-size: 64px;
+        }
+    }
+
+    /* grand écran, fiche posée en bas à gauche : la vue des chambres reprend sa colonne */
+    @media (min-width: 1025px) {
+        [data-piece] .piece-entrer,
+        [data-piece] .piece-pres {
+            order: 0;
+        }
+    }
+
+    /* écran large mais bas : la fiche se resserre, la scène garde sa place */
+    @media (min-width: 761px) and (max-height: 780px) {
+        [data-piece] .piece-fiche {
+            gap: 0.9rem;
+            padding-block: 1.3rem;
+        }
+
+        [data-piece] .piece-case {
+            min-block-size: 2.9rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-piece] .calques-toile,
+        [data-piece] .piece-bouton,
+        [data-piece] .piece-chambre-pile > *,
+        [data-piece] .piece-case-ici {
+            transition: none;
+        }
+
+        [data-piece][data-lieu="pres"] .piece-pres {
+            animation: none;
+        }
+    }
+
+    @keyframes piece-pres-entree {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+    }
+}

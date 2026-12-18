@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Relevé à venir">
+  <rect width="1200" height="900" fill="oklch(0.5999 0 0)" fill-opacity="0.08"/>
+  <rect x="0.5" y="0.5" width="1199" height="899" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <path d="M300 150h600v600H300zM600 150v600M300 450h600M240 150v600M230 150h20M230 750h20M300 810h600M300 800v20M900 800v20" stroke="oklch(0.5999 0 0)" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="oklch(0.6401 0 0)">Relevé à venir</text>
+  <text x="50%" y="88%" dy="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="1" fill="oklch(0.6401 0 0)">PIÈCE NUMÉRISÉE · 1200 × 900</text>
+</svg>

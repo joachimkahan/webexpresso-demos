@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1273" viewBox="0 0 900 1273" role="img" aria-label="Fiche de débit à venir">
+  <rect width="900" height="1273" fill="oklch(0.5999 0 0)" fill-opacity="0.08"/>
+  <rect x="0.5" y="0.5" width="899" height="1272" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <path d="M150 240h600M150 320h600M150 400h600M150 480h600M150 560h600M150 640h600M150 720h600M150 800h600M420 240v560M600 240v560" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="oklch(0.6401 0 0)">Fiche de débit à venir</text>
+  <text x="50%" y="88%" dy="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" letter-spacing="1" fill="oklch(0.6401 0 0)">PIÈCE NUMÉRISÉE · 900 × 1273</text>
+</svg>

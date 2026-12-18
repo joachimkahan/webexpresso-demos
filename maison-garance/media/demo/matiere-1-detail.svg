@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600" role="img" aria-label="Photo de matière à venir">
+  <rect width="1600" height="1600" fill="oklch(0.5999 0 0)" fill-opacity="0.13"/>
+  <path d="M0 89C480 43 960 135 1600 89" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 267C480 221 960 313 1600 267" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 444C480 398 960 490 1600 444" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 622C480 576 960 668 1600 622" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 800C480 754 960 846 1600 800" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 978C480 932 960 1024 1600 978" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 1156C480 1110 960 1202 1600 1156" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 1333C480 1287 960 1379 1600 1333" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 1511C480 1465 960 1557 1600 1511" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <rect x="0.5" y="0.5" width="1599" height="1599" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <text x="50%" y="50%" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="oklch(0.6401 0 0)">Détail à venir</text>
+  <text x="50%" y="50%" dy="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" letter-spacing="1" fill="oklch(0.6401 0 0)">1600 × 1600 px</text>
+</svg>

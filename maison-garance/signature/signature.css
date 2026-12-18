@@ -1,0 +1,12 @@
+/* Signature : la mise en page, les cases et les phrases viennent du socle (piece-cases.css) ; il ne reste ici que la toile. */
+@layer signature {
+    [data-piece] .piece-signature { overflow: clip; }
+
+    [data-piece] .piece-signature-toile {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        touch-action: pan-y;
+        cursor: ew-resize;
+    }
+}

@@ -1,0 +1,135 @@
+{
+ "image": "Nano Banana 3 (Google), création WebExpresso du 17/12/2026, 2496 x 1664 ; image d'ambiance, jamais la vraie maison",
+ "lieu": {
+  "latitude": 44.7,
+  "longitude": 6.87,
+  "nom": "Saint-Véran"
+ },
+ "petits": [
+  "montagne",
+  "foret_lisiere",
+  "sapin",
+  "sol"
+ ],
+ "reperes": {
+  "ratio": 1.5,
+  "montagne": [
+   0.20012019230769232,
+   0.6598557692307693
+  ],
+  "foret": [
+   0.27524038461538464,
+   0.9302884615384616
+  ],
+  "sol": [
+   0.5120192307692307,
+   1
+  ],
+  "fraiche": [
+   0.6201923076923077,
+   0.7800480769230769,
+   0.7868589743589743
+  ],
+  "lumiere": [
+   0.49333333333333335,
+   0.8666666666666667,
+   0.5,
+   0.88
+  ],
+  "nuages": [
+   0,
+   0.3
+  ],
+  "pres": [
+   0.5066666666666667,
+   0.505,
+   0.8566666666666667,
+   0.812
+  ],
+  "vitres": [
+   0.5733333333333334,
+   0.59,
+   0.7333333333333333,
+   0.76
+  ],
+  "pivot": [
+   0.6786666666666666,
+   0.66
+  ],
+  "ligne": 0.8,
+  "fenetres": [
+   [
+    0.5953333333333334,
+    0.7255
+   ],
+   [
+    0.6493333333333333,
+    0.619
+   ],
+   [
+    0.7083333333333334,
+    0.726
+   ]
+  ],
+  "maison": [
+   0.5133333333333333,
+   0.515,
+   0.8466666666666667,
+   0.8
+  ],
+  "soleil": [
+   0.36,
+   0.29
+  ],
+  "brume": [
+   0.6,
+   0.78
+  ],
+  "approche": [
+   0.42,
+   0.2
+  ],
+  "arrivee": [
+   0.715,
+   0.6,
+   0.5,
+   0.56
+  ],
+  "sapin": 0.4,
+  "echelle": 2.2,
+  "crete": 0.21
+ },
+ "libelles": {
+  "ici": "en ce moment",
+  "entrer": "Voir les trois chambres",
+  "reculer": "Reprendre du recul",
+  "reserver": "Écrire à la cabane",
+  "reserverUrl": "#contact",
+  "pause": "Mettre le mouvement en pause",
+  "reprise": "Reprendre le mouvement"
+ },
+ "chambres": {
+  "titre": "Trois façons de passer la nuit",
+  "nom": "La chambre",
+  "items": [
+   {
+    "nom": "Le Mélèze",
+    "prix": "dès 128 € la nuit",
+    "texte": "Deux personnes, une fenêtre sur la vallée et un poêle à bois allumé dès la fin de l’après-midi.",
+    "detail": "Lit double de 160 cm, salle d’eau privée"
+   },
+   {
+    "nom": "Le Dortoir des Étoiles",
+    "prix": "dès 54 € par personne",
+    "texte": "Six couchages en bois clair, sous un toit vitré : par temps clair, on s’endort sous les étoiles.",
+    "detail": "Trois lits superposés en bois, sanitaires partagés"
+   },
+   {
+    "nom": "La Combe",
+    "prix": "dès 168 € la nuit",
+    "texte": "Pour une famille, jusqu’à quatre : un lit double, deux lits simples sous la charpente, et la chaleur du poêle.",
+    "detail": "Mezzanine, salle d’eau privée, bois fourni"
+   }
+  ]
+ }
+}

@@ -1,0 +1,220 @@
+/* Signature de Passe Sud : le paysage et ses cases, sans cadran. Fabriqué par assembler.py. */
+@property --paysage-i {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@layer signature {
+    [data-piece] .paysage-cadre {
+        position: relative;
+        grid-area: 1 / 1;
+        overflow: clip;
+        min-inline-size: 0;
+        background: color-mix(in oklab, var(--color-bg) 82%, var(--color-text-main));
+    }
+
+    [data-piece] .paysage-toile {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        touch-action: pan-y;
+        cursor: grab;
+    }
+
+    [data-piece] .paysage-toile:active { cursor: grabbing; }
+
+    [data-piece] .paysage-cadre > .piece-secours {
+        position: absolute;
+        inset: 0;
+        block-size: auto;
+    }
+
+    @media (max-width: 1024px) {
+        [data-piece] .paysage-cadre { block-size: max(46svh, 18rem); }
+    }
+
+    [data-piece] .paysage-annonce {
+        position: absolute;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    [data-piece] .paysage-groupe {
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    [data-piece] .paysage-groupe-nom {
+        margin-block-end: 0.5rem;
+        padding: 0;
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+    }
+
+    [data-piece] .paysage-rangee {
+        position: relative;
+        display: grid;
+    }
+
+    [data-piece] .paysage-case {
+        position: relative;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    [data-piece] .paysage-case input {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        inline-size: 100%;
+        block-size: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    [data-piece] .paysage-case-nom {
+        position: relative;
+        display: block;
+        transition: color 260ms linear 130ms;
+    }
+
+    /* les phrases d'un réglage sont empilées à la même place : la hauteur ne change jamais */
+    [data-piece] .paysage-phrases { display: grid; }
+
+    [data-piece] .paysage-phrases p {
+        grid-area: 1 / 1;
+        margin: 0;
+        max-inline-size: 58ch;
+        opacity: 0;
+        text-wrap: pretty;
+        transition: opacity 160ms linear;
+    }
+
+    [data-piece] .paysage-phrases p[data-actif] {
+        opacity: 1;
+        transition: opacity 320ms linear 120ms;
+    }
+
+    /* deux rangées de cases qui se combinent ; le fond plein glisse jusqu'à la case choisie pendant que la scène change */
+    [data-piece] .paysage-rangee {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid color-mix(in oklab, var(--color-text-main) 22%, transparent);
+    }
+
+    [data-piece] [data-n="3"] .paysage-rangee { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    [data-piece] .paysage-fond {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: 25%;
+        background: var(--color-accent);
+        transform: translateX(calc(var(--paysage-i) * 100%));
+        transition: transform 560ms var(--ease-in-out);
+        pointer-events: none;
+    }
+
+    [data-piece] [data-n="3"] .paysage-fond { inline-size: calc(100% / 3); }
+
+    [data-piece] .paysage-case {
+        display: grid;
+        align-items: center;
+        min-block-size: 3.25rem;
+        padding: 0.4rem 0.8rem;
+        line-height: 1.2;
+    }
+
+    [data-piece] .paysage-case + .paysage-case { border-inline-start: 1px solid color-mix(in oklab, var(--color-text-main) 22%, transparent); }
+    [data-piece] .paysage-case[data-actif] .paysage-case-nom { color: var(--color-bg); }
+
+    /* le fond arrivé, la case se remplit elle-même */
+    [data-piece] .paysage-case[data-actif] { background: var(--color-accent); }
+
+    [data-piece] [data-touche] .paysage-case[data-actif] {
+        transition: background-color 0s linear 560ms;
+    }
+
+    [data-piece] .paysage-case:has(input:focus-visible) {
+        outline: 2px solid var(--color-text-main);
+        outline-offset: -5px;
+    }
+
+    [data-piece] .paysage-case[data-actif]:has(input:focus-visible) { outline-color: var(--color-bg); }
+
+    [data-piece] .paysage-phrases {
+        margin-block-start: 0.65rem;
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+    }
+
+    @media (hover: hover) {
+        [data-piece] .paysage-case:not([data-actif]):hover { background: color-mix(in oklab, var(--color-text-main) 8%, transparent); }
+    }
+
+    /* téléphone et tablette : le titre et le texte d'abord, comme dans le reste de la page */
+    @media (max-width: 1024px) {
+        [data-piece] .paysage-groupe { order: 2; }
+    }
+
+    /* téléphone : quatre cases sur deux rangées */
+    @media (max-width: 600px) {
+        [data-piece] [data-n="4"] .paysage-rangee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        [data-piece] [data-n="4"] .paysage-fond {
+            inline-size: 50%;
+            block-size: 50%;
+            transform: translate(calc(mod(var(--paysage-i), 2) * 100%), calc(round(down, var(--paysage-i) / 2, 1) * 100%));
+        }
+
+        [data-piece] [data-n="4"] .paysage-case:nth-of-type(odd) { border-inline-start: 0; }
+        [data-piece] [data-n="4"] .paysage-case:nth-of-type(n + 3) { border-block-start: 1px solid color-mix(in oklab, var(--color-text-main) 22%, transparent); }
+        [data-piece] .paysage-case { padding-inline: 0.65rem; }
+    }
+
+    [data-piece] .paysage-pause {
+        position: absolute;
+        inset-block-start: 7rem; /* sous le menu fixe (6rem), jamais derrière ; ce socle n’expose pas encore --nav-bas */
+        inset-inline-end: 1rem;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        inline-size: 44px;
+        block-size: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-bg);
+        color: var(--color-text-main);
+        cursor: pointer;
+    }
+
+    /* deux barres, ou un triangle quand la scène est en pause */
+    [data-piece] .paysage-pause::before {
+        content: "";
+        inline-size: 12px;
+        block-size: 14px;
+        background: currentColor;
+        clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    [data-piece] .paysage-pause[aria-pressed="true"]::before { clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+    [data-piece] .paysage-pause:focus-visible { outline: 2px solid var(--color-text-main); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-piece] .paysage-fond,
+        [data-piece] .paysage-case[data-actif],
+        [data-piece] .paysage-vue,
+        [data-piece] .paysage-case-nom,
+        [data-piece] .paysage-phrases p { transition: none; }
+    }
+}

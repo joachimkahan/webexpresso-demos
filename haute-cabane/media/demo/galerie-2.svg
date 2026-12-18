@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533" role="img" aria-label="Photo à venir">
+  <rect width="800" height="533" fill="oklch(0.5999 0 0)" fill-opacity="0.14"/>
+  <path d="M0 0L800 533M800 0L0 533" stroke="oklch(0.5999 0 0)" stroke-opacity="0.35" stroke-width="1" fill="none"/>
+  <rect x="0.5" y="0.5" width="799" height="532" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <text x="50%" y="46%" text-anchor="middle" font-family="Georgia, serif" font-size="21" fill="oklch(0.6401 0 0)">Photo à venir</text>
+  <text x="50%" y="46%" dy="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="oklch(0.6401 0 0)">800 × 533 px</text>
+</svg>

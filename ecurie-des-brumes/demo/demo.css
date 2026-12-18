@@ -1,0 +1,31 @@
+/* Bandeau de démonstration WebExpresso : fixe en haut, repousse la barre de menu et la page de sa hauteur. */
+:root { --demo-h: 36px; }
+body { padding-top: var(--demo-h); }
+html { scroll-padding-top: var(--demo-h); }
+.demo-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1100; height: var(--demo-h); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 0.25rem 1.25rem;
+  padding: 0 max(12px, env(safe-area-inset-left, 0px)) 0 max(12px, env(safe-area-inset-right, 0px));
+  background: var(--color-surface, #1c1c1c); color: var(--color-text-main, #f2f2f2);
+  border-bottom: 1px solid var(--color-border, rgba(128, 128, 128, 0.35));
+  font-family: var(--font-body, system-ui, sans-serif); font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.01em; text-align: center;
+}
+.demo-banner p { margin: 0; }
+.demo-court { display: none; }
+.demo-banner-lien {
+  display: inline-flex; align-items: center; height: 100%; white-space: nowrap; color: var(--color-accent, currentColor);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 600;
+}
+.demo-banner-lien:hover, .demo-banner-lien:focus-visible { text-decoration-thickness: 2px; }
+.navbar { top: var(--demo-h); }
+@media (max-width: 720px) {
+  :root { --demo-h: 45px; }
+  .demo-long { display: none; }
+  .demo-court { display: inline; }
+  .demo-banner { font-size: 0.6875rem; gap: 0 0.75rem; }
+}
+.demo-envoi {
+  margin: 1rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--color-accent, currentColor); border-radius: 4px;
+  background: var(--color-surface, transparent); color: var(--color-text-main, inherit); font-size: 0.95rem; line-height: 1.5;
+}
+.demo-envoi[hidden] { display: none; }
