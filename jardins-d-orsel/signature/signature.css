@@ -1,0 +1,92 @@
+/* Signature de Jardins d'Orsel : scène en calques (D-591), le jardin type sous ses quatre saisons. La mise en page, les cases (les
+   saisons, avec leur vue) et leurs phrases viennent du socle (piece-cases.css, content.commande « images ») ; il reste ici la toile, le
+   titre dessiné dans le ciel, et son retrait de la fiche une fois la scène prête. Aucun geste de la main sur l'image : au doigt, la
+   page défile toujours. */
+@layer signature {
+    /* ── la toile : au-dessus de l'image de secours, transparente jusqu'à ce que la scène soit prête, puis fondue ── */
+    [data-piece] .calques-cadre {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 0;
+    }
+
+    [data-piece] .calques-toile {
+        position: absolute;
+        inset: 0;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        opacity: 0;
+        touch-action: pan-y;
+        transition: opacity 600ms var(--ease-out);
+    }
+
+    [data-piece] .calques-cadre[data-pret] .calques-toile {
+        opacity: 1;
+    }
+
+    /* ── le titre : un vrai titre dans la fiche ; la scène le dessine dans le ciel (les couronnes passent devant). Ce calque sert à
+       mesurer où l'écrire, et le montre sur l'image de secours le temps que la scène se prépare ; ignoré des lecteurs d'écran ── */
+    [data-piece] .calques-titre {
+        position: absolute;
+        inset-block-start: calc(max(var(--nav-bas, 0px), 4.75rem) + 1.75rem); /* sous le menu fixe (et son fond), quand on arrive sur la section */
+        inset-inline-start: clamp(1.25rem, 2.8vw, 2.75rem);
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: min(3.6vw, 6.2svh);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: var(--color-bg);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    [data-piece] .calques-titre > span {
+        display: block;
+        inline-size: max-content;
+        white-space: pre;
+    }
+
+    [data-piece] .calques-cadre[data-pret] .calques-titre {
+        color: transparent;
+    }
+
+    /* le titre de la fiche n'est plus que pour la lecture à voix haute : le même texte est dans le ciel. Retiré dès que cette feuille
+       arrive, pour que la fiche ne change pas de hauteur quand la scène prend le relais ; il revient si la scène ne démarre pas */
+    [data-piece]:not([data-signature="secours"]) .section-title {
+        position: absolute;
+        clip-path: inset(50%);
+        inline-size: 1px;
+        block-size: 1px;
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    /* sans la scène (pas de WebGL2, données économisées, erreur) : le socle remet l'image et la liste des étapes */
+    [data-piece][data-signature="secours"] .calques-cadre {
+        display: none;
+    }
+
+    /* téléphone et tablette : la scène pleine largeur, plus haute, au-dessus de la fiche ; le titre sur deux lignes dans le ciel */
+    @media (max-width: 1024px) {
+        [data-piece] .piece-scene {
+            block-size: max(60svh, 22rem);
+        }
+
+        [data-piece] .calques-titre {
+            inset-block-start: calc(max(var(--nav-bas, 0px), 4.75rem) + 0.375rem);
+            inset-inline-start: clamp(1.25rem, 5vw, 2.75rem);
+            font-size: min(6.4vw, 4.6svh);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-piece] .calques-toile {
+            transition: none;
+        }
+    }
+}

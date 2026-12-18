@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Photo de matière à venir">
+  <rect width="1200" height="900" fill="oklch(0.5999 0 0)" fill-opacity="0.19"/>
+  <path d="M0 32C360 2 720 62 1200 32" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 96C360 66 720 126 1200 96" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 161C360 131 720 191 1200 161" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 225C360 195 720 255 1200 225" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 289C360 259 720 319 1200 289" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 354C360 324 720 384 1200 354" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 418C360 388 720 448 1200 418" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 482C360 452 720 512 1200 482" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 546C360 516 720 576 1200 546" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 611C360 581 720 641 1200 611" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 675C360 645 720 705 1200 675" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <path d="M0 739C360 709 720 769 1200 739" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="3" fill="none"/>
+  <path d="M0 804C360 774 720 834 1200 804" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+  <path d="M0 868C360 838 720 898 1200 868" stroke="oklch(0.5999 0 0)" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <rect x="0.5" y="0.5" width="1199" height="899" stroke="oklch(0.5999 0 0)" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <text x="50%" y="50%" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="oklch(0.6401 0 0)">Échantillon à venir</text>
+  <text x="50%" y="50%" dy="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" letter-spacing="1" fill="oklch(0.6401 0 0)">1200 × 900 px</text>
+</svg>

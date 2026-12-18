@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" fill="none" stroke="oklch(0.46 0.05 150)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- limite du terrain -->
+  <path d="M60 70 C150 56 260 64 360 58 C450 54 530 62 585 74 C592 170 584 290 590 420 C520 438 420 446 330 442 C220 450 130 440 56 424 C50 330 62 190 60 70 Z" stroke-dasharray="3 6"/>
+  <!-- allée en deux traits -->
+  <path d="M96 470 C130 400 190 372 252 352 C330 326 360 280 392 226 C418 182 470 150 548 128"/>
+  <path d="M124 478 C156 416 210 392 268 374 C354 346 388 300 418 252 C442 212 486 184 556 160"/>
+  <path d="M168 438 L176 428 M214 392 L222 384 M262 360 L272 352 M318 340 L328 330 M360 296 L370 286 M396 244 L406 236" stroke-width=".9"/>
+  <!-- bassin -->
+  <path d="M120 170 C120 128 176 108 224 120 C274 132 296 172 272 206 C246 242 180 244 144 216 C126 202 120 188 120 170 Z"/>
+  <path d="M146 176 C148 150 188 136 222 146 C250 154 262 178 246 198 C228 220 184 220 162 204" stroke-dasharray="2 4"/>
+  <path d="M176 172 C186 164 204 164 214 172 M168 186 C186 176 214 176 232 188" stroke-width=".9"/>
+  <!-- dalles autour du bassin -->
+  <path d="M282 150 L298 146 L304 160 L288 164 Z M300 178 L316 172 L322 186 L306 192 Z" stroke-width=".9"/>
+  <!-- arbres, vus de dessus -->
+  <g>
+    <path d="M470 330 c-20 -4 -34 -24 -22 -42 c4 -22 34 -30 50 -16 c22 -2 38 22 28 40 c-4 22 -34 30 -52 18 Z"/>
+    <path d="M470 306 L470 318 M462 312 L478 312" stroke-width=".9"/>
+    <path d="M118 330 c-18 -2 -30 -20 -20 -36 c4 -18 28 -26 42 -14 c18 0 32 18 22 34 c-6 18 -30 24 -44 16 Z"/>
+    <path d="M120 306 L120 316 M114 311 L126 311" stroke-width=".9"/>
+    <path d="M500 96 c-14 -2 -24 -16 -16 -28 c4 -14 22 -18 32 -8 c14 0 24 14 18 26 c-4 12 -22 18 -34 10 Z"/>
+  </g>
+  <!-- haie festonnée -->
+  <path d="M76 392 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0 q10 -14 20 0"/>
+  <!-- massifs : touffes -->
+  <g stroke-width="1">
+    <path d="M330 106 q8 -16 16 0 q8 -16 16 0 q8 -16 16 0 q8 -16 16 0 M326 124 q8 -16 16 0 q8 -16 16 0 q8 -16 16 0 q8 -16 16 0 q8 -16 16 0"/>
+    <path d="M400 400 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0 M420 384 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0"/>
+    <circle cx="238" cy="296" r="9"/><circle cx="262" cy="288" r="7"/><circle cx="250" cy="312" r="8"/><circle cx="288" cy="304" r="6"/>
+  </g>
+  <!-- rose des vents -->
+  <g transform="translate(560 500)">
+    <path d="M0 22 V-22 M-6 -12 L0 -24 L6 -12"/>
+  </g>
+  <!-- barre d'échelle sans chiffre -->
+  <path d="M60 508 H190 M60 500 V516 M125 504 V512 M190 500 V516" stroke-width="1"/>
+  <g fill="oklch(0.46 0.05 150)" stroke="none" font-family="Segoe Print, Bradley Hand, cursive" font-size="17">
+    <text x="164" y="102">bassin</text>
+    <text x="214" y="448" transform="rotate(-24 214 448)">allée</text>
+    <text x="318" y="98">massif de vivaces</text>
+    <text x="440" y="368">cerisier</text>
+    <text x="226" y="336">fougères</text>
+    <text x="548" y="496">nord</text>
+  </g>
+</svg>

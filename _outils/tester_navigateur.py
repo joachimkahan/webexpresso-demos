@@ -9,7 +9,7 @@ sys.path.insert(0, str(OUT))
 from capture_site import VerrouChrome  # noqa
 from playwright.sync_api import sync_playwright
 
-SLUGS = ["haute-cabane", "passe-sud", "ecurie-des-brumes", "maison-garance", "atelier-vautrin"]
+SLUGS = ["haute-cabane", "passe-sud", "ecurie-des-brumes", "maison-garance", "atelier-vautrin", "jardins-d-orsel"]
 with VerrouChrome("tester_navigateur.py"), sync_playwright() as p:
     nav = p.chromium.launch(channel="chrome", headless=True)
     for slug in SLUGS:
