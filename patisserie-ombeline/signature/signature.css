@@ -19,7 +19,12 @@
         inline-size: 100%;
         block-size: 100%;
         touch-action: pan-y;
+        cursor: grab;
         /* la part servie quitte le plateau par la droite : bord fondu, jamais coupé net */
         mask-image: linear-gradient(to right, var(--color-text-main) 90%, transparent);
+    }
+
+    [data-piece] .piece-signature-toile[data-tourne] {
+        cursor: grabbing;
     }
 }

@@ -6,9 +6,9 @@
  * par geste, suivi amorti coupé en mouvement réduit.
  */
 import {
-    BackSide, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, FrontSide,
-    Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MirroredRepeatWrapping,
-    PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry,
+    AlwaysStencilFunc, BackSide, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight,
+    DoubleSide, EqualStencilFunc, FrontSide, Group, HemisphereLight, InstancedMesh, Mesh, Object3D, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, MirroredRepeatWrapping,
+    PerspectiveCamera, PlaneGeometry, PMREMGenerator, ReplaceStencilOp, Scene, SphereGeometry, SRGBColorSpace, TextureLoader, TubeGeometry,
     Vector3, Vector4, WebGLRenderer, BoxGeometry,
 } from '../js/vendor/three/three.module.js';
 
@@ -38,6 +38,8 @@ const VUES = [
     { y: 0.3, el: 0.18, az: -0.3, large: 2.48, r: 0.3 },
 ];
 const CERISES = [[0.2, -0.3], [0.41, -0.2], [0.33, -0.47], [0.54, -0.42], [0.1, -0.52]];
+/* Éclats de pistache relevés sur l'image du dessus (preparer.py) : x et z sur le disque de rayon 1, taille relative */
+const ECLATS = [[0.421,-0.731,0.0355],[0.245,-0.735,0.0202],[0.212,-0.68,0.0561],[0.521,-0.622,0.0452],[0.391,-0.627,0.0397],[0.298,-0.627,0.0186],[0.44,-0.577,0.0291],[0.506,-0.565,0.0134],[0.375,-0.525,0.0593],[0.475,-0.56,0.0101],[0.181,-0.554,0.0205],[0.551,-0.558,0.0081],[0.491,-0.54,0.0233],[0.442,-0.54,0.0208],[0.425,-0.528,0.0107],[0.517,-0.526,0.012],[0.496,-0.492,0.0139],[0.528,-0.456,0.0498],[0.389,-0.416,0.0368],[0.523,-0.418,0.0217],[0.652,-0.406,0.0293],[0.736,-0.389,0.0595],[0.315,-0.392,0.0186],[0.612,-0.371,0.0281],[0.502,-0.37,0.0085],[0.586,-0.349,0.0246],[0.582,-0.283,0.0259],[0.628,-0.253,0.0245],[0.679,-0.224,0.0647],[0.552,-0.166,0.0383],[0.779,-0.18,0.011],[0.628,-0.134,0.056],[0.732,-0.085,0.0146],[0.512,-0.031,0.0284],[0.714,-0.033,0.0302],[0.818,0.027,0.0221],[0.753,0.07,0.0578],[0.67,0.117,0.0613],[0.871,0.11,0.0243],[0.725,0.168,0.0237],[0.67,0.183,0.0175],[0.686,0.194,0.0147],[0.672,0.21,0.0216],[0.755,0.223,0.0116],[0.709,0.229,0.0217],[0.523,0.236,0.0217],[0.684,0.284,0.0514],[0.816,0.303,0.0122],[0.585,0.336,0.0224],[0.765,0.375,0.033],[0.472,0.4,0.0397],[0.49,0.472,0.013],[0.627,0.482,0.0271],[0.533,0.502,0.0445],[0.483,0.494,0.0156],[0.38,0.524,0.0681],[0.29,0.536,0.0205],[0.559,0.564,0.0205],[0.343,0.568,0.009],[0.469,0.671,0.015],[0.291,0.703,0.0096]];
 
 function jeton(nom) {
     const toile = document.createElement('canvas');
@@ -67,7 +69,114 @@ function ombreContact(encre) {
     return tache;
 }
 
-function environnement(rendu, ciel, panneau) {
+/* Hasard reproductible : le décor est le même à chaque visite */
+function hasard(graine) {
+    let s = graine >>> 0;
+    return () => {
+        s = (s + 0x6d2b79f5) >>> 0;
+        let t = s;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+/* Queue : verte, brune aux deux bouts (u suit la queue, du fruit vers le haut) */
+function queueCerise() {
+    const toile = document.createElement('canvas');
+    toile.width = 128;
+    toile.height = 16;
+    const ctx = toile.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 128, 0);
+    g.addColorStop(0, 'rgb(66 50 26)');
+    g.addColorStop(0.05, 'rgb(92 96 40)');
+    g.addColorStop(0.45, 'rgb(118 134 70)');
+    g.addColorStop(0.86, 'rgb(104 110 52)');
+    g.addColorStop(0.94, 'rgb(130 100 56)');
+    g.addColorStop(1, 'rgb(96 66 36)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 16);
+    const alea = hasard(11);
+    for (let i = 0; i < 22; i++) { // fibres en long, plus sombres ou plus claires
+        ctx.fillStyle = alea() < 0.6 ? 'rgb(40 34 10 / 0.16)' : 'rgb(200 210 150 / 0.12)';
+        ctx.fillRect(alea() * 40, Math.floor(alea() * 16), 40 + alea() * 90, 1);
+    }
+    const t = new CanvasTexture(toile);
+    t.colorSpace = SRGBColorSpace;
+    return t;
+}
+
+/* Ombre douce d'un fruit posé sur le glaçage */
+function ombreTache(encre) {
+    const toile = document.createElement('canvas');
+    toile.width = 64;
+    toile.height = 64;
+    const ctx = toile.getContext('2d');
+    const [r, v, b] = [encre.r, encre.g, encre.b].map((c) => Math.round(Math.min(1, c) * 255));
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, `rgb(${r} ${v} ${b} / 0.9)`);
+    g.addColorStop(0.14, `rgb(${r} ${v} ${b} / 0.62)`);
+    g.addColorStop(0.4, `rgb(${r} ${v} ${b} / 0.22)`);
+    g.addColorStop(1, `rgb(${r} ${v} ${b} / 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+    const t = new CanvasTexture(toile);
+    t.colorSpace = SRGBColorSpace;
+    return new MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+}
+
+/* Éclats de pistache : les seize morceaux photographiés de la planche (pistache.webp, d'après Nano Banana), montrés tels quels,
+   chacun face à l'œil et un peu enfoncé dans le glaçage, comme posé ; un morceau irrégulier se lit de même sous tous les angles */
+function formesPistache() {
+    const formes = [];
+    for (let k = 0; k < 16; k++) {
+        const forme = new PlaneGeometry(1, 1);
+        forme.translate(0, 0.32, 0);
+        const uv = forme.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, ((k % 4) + uv.getX(i)) / 4, (3 - Math.floor(k / 4) + uv.getY(i)) / 4);
+        formes.push(forme);
+    }
+    return formes;
+}
+
+function matierePistache(planche) {
+    const m = new MeshBasicMaterial({ map: planche, alphaTest: 0.12, color: new Color(0.86, 0.86, 0.84) });
+    m.onBeforeCompile = (shader) => { // la case reste face à la caméra, à la taille du morceau
+        shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
+            vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+            mvPosition.xy += transformed.xy * length(instanceMatrix[0].xyz);
+            gl_Position = projectionMatrix * mvPosition;`);
+    };
+    return m;
+}
+
+function eclatsPistache(liste, graine, formes, matiere, tache) {
+    const alea = hasard(graine * 101);
+    const pion = new Object3D();
+    const groupes = formes.map(() => []);
+    const ombres = new InstancedMesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), tache, liste.length);
+    liste.forEach(([x, z, taille], i) => {
+        const s = Math.min(0.08, Math.max(0.026, taille * 1.5)) * (0.85 + alea() * 0.3);
+        pion.position.set(x * R, H, z * R);
+        pion.rotation.set(0, 0, 0);
+        pion.scale.setScalar(s);
+        pion.updateMatrix();
+        groupes[Math.floor(alea() * formes.length)].push(pion.matrix.clone());
+        pion.position.set(x * R + s * 0.12, H + 0.0015, z * R + s * 0.08);
+        pion.scale.setScalar(s * 1.25);
+        pion.updateMatrix();
+        ombres.setMatrixAt(i, pion.matrix);
+    });
+    return [ombres, ...groupes.flatMap((matrices, k) => {
+        if (!matrices.length) return [];
+        const morceaux = new InstancedMesh(formes[k], matiere, matrices.length);
+        morceaux.renderOrder = -1;
+        matrices.forEach((m, i) => morceaux.setMatrixAt(i, m));
+        return [morceaux];
+    })];
+}
+
+function environnement(pmrem, ciel, panneau, taille = 256) {
     const decor = new Scene();
     decor.add(new Mesh(new SphereGeometry(10, 24, 16), new MeshBasicMaterial({ color: ciel, side: BackSide })));
     const clair = new MeshBasicMaterial({ color: panneau });
@@ -76,10 +185,7 @@ function environnement(rendu, ciel, panneau) {
     const cote = new Mesh(new BoxGeometry(0.2, 4, 6), clair);
     cote.position.set(-8, 3, 2);
     decor.add(haut, cote);
-    const pmrem = new PMREMGenerator(rendu);
-    const cible = pmrem.fromScene(decor, 0.03);
-    pmrem.dispose();
-    return cible.texture;
+    return pmrem.fromScene(decor, 0.03, 0.1, 100, { size: taille }).texture;
 }
 
 /* Flanc : la texture couvre 90° autour de la face (u de 0 à 1), répétée en miroir sur le tour */
@@ -143,10 +249,11 @@ async function monter() {
         t.anisotropy = 4;
         return t;
     });
-    const [texFlanc, texDessus, texDroite, texGauche] = await Promise.all(['flanc', 'dessus', 'coupe-droite', 'coupe-gauche'].map(lire));
+    const [texFlanc, texDessus, texDroite, texGauche, texPeau, texPistache] = await Promise.all(
+        ['flanc', 'dessus', 'coupe-droite', 'coupe-gauche', 'peau-cerise', 'pistache'].map(lire));
     texFlanc.wrapS = MirroredRepeatWrapping;
 
-    const rendu = new WebGLRenderer({ canvas: toile, antialias: true, alpha: true });
+    const rendu = new WebGLRenderer({ canvas: toile, antialias: true, alpha: true, stencil: true });
     renduEnCours = rendu;
     rendu.outputColorSpace = SRGBColorSpace;
     rendu.setPixelRatio(Math.min(window.devicePixelRatio, navigator.maxTouchPoints > 0 ? 1.5 : 2));
@@ -165,7 +272,8 @@ async function monter() {
     const contre = new DirectionalLight(papier, 0.5);
     contre.position.set(2.5, 2.2, -2);
     scene.add(lampe, contre);
-    scene.environment = environnement(rendu, chaud.clone().lerp(papier, 0.5), new Color(1, 0.98, 0.96));
+    const pmrem = new PMREMGenerator(rendu); // un seul générateur pour les deux décors : ses calculs ne se préparent qu'une fois
+    scene.environment = environnement(pmrem, chaud.clone().lerp(papier, 0.5), new Color(1, 0.98, 0.96));
     scene.environmentIntensity = 0.35;
     await ceder();
 
@@ -176,6 +284,8 @@ async function monter() {
     });
     const matFlanc = glace(texFlanc, 0.5);
     const matDessus = glace(texDessus, 0.55);
+    // le dessus marque au pochoir ce qu'il montre : le reflet des cerises ne se dessine que là
+    Object.assign(matDessus, { stencilWrite: true, stencilRef: 1, stencilFunc: AlwaysStencilFunc, stencilZPass: ReplaceStencilOp });
     const reglages = { uBandes: { value: new Vector4(...BANDES[0]) }, uVoile: { value: 0 }, uPapier: { value: papier.clone() } };
     const coupe = (map, cote) => {
         const m = new MeshStandardMaterial({
@@ -198,50 +308,109 @@ async function monter() {
     part.add(new Mesh(tranche(true), coupe(texDroite, BackSide)));
     part.add(new Mesh(tranche(false), coupe(texGauche, BackSide)));
 
-    // décor : cerises glacées groupées au fond à droite, queues réunies deux à deux
+    // décor : cerises glacées groupées au fond à droite, queues réunies deux à deux (d'après face.jpg : rouge sombre qui fonce
+    // vers le bas, reflets larges et doux, creux marqué à la queue, une ombre là où elles touchent le glaçage)
     const cerisier = new MeshPhysicalMaterial({
-        color: new Color().setRGB(0.42, 0.02, 0.05, SRGBColorSpace), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1,
+        map: texPeau, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1,
     });
-    const tigeMat = new MeshStandardMaterial({ color: new Color().setRGB(0.42, 0.5, 0.22, SRGBColorSpace), roughness: 0.75 });
-    const boule = new SphereGeometry(0.105, 40, 28);
+    // studio à part pour les fruits : fond sombre et deux fenêtres claires, des reflets nets sur un rouge profond
+    cerisier.envMap = environnement(pmrem, encre.clone().lerp(new Color(0.12, 0.004, 0.01), 0.5).multiplyScalar(0.7), new Color(2.4, 2.3, 2.2), 64);
+    pmrem.dispose();
+    const tigeMat = new MeshStandardMaterial({ map: queueCerise(), roughness: 0.55 });
+    const noeudMat = new MeshStandardMaterial({ color: new Color().setRGB(0.5, 0.36, 0.2, SRGBColorSpace), roughness: 0.85 });
+    const boule = new SphereGeometry(0.105, 48, 32);
     const pos = boule.attributes.position;
     for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
         const z = pos.getZ(i);
         const y = pos.getY(i);
-        const creux = y > 0 ? 0.035 * Math.exp(-((x * x + z * z) / (0.03 * 0.03))) : 0;
-        pos.setY(i, y * 0.93 - creux);
+        const d2 = x * x + z * z;
+        const large = 1 + 0.08 * (y / 0.105); // un peu plus large aux épaules qu'au pied
+        const creux = y > 0 ? 0.03 * Math.exp(-d2 / (0.034 * 0.034)) : 0;
+        const pointe = y < 0 ? 0.005 * Math.exp(-d2 / (0.018 * 0.018)) : 0;
+        pos.setXYZ(i, x * large, y * 0.9 - creux - pointe, z * large);
     }
     boule.computeVertexNormals();
+    const tache = ombreTache(encre.clone().convertLinearToSRGB());
     const sommets = [];
+    const fruits = new Group();
     CERISES.forEach(([x, z], i) => {
+        const k = 0.95 + 0.09 * ((i * 0.618) % 1); // fruits de tailles un peu différentes
         const c = new Mesh(boule, cerisier);
-        c.position.set(x, H + 0.092, z);
-        c.rotation.y = i * 1.3;
-        reste.add(c);
+        c.scale.setScalar(k);
+        c.position.set(x, H + 0.088 * k, z);
+        c.rotation.set(0.12 * Math.sin(i * 2.1), i * 1.3, 0.1 * Math.cos(i * 1.7));
+        fruits.add(c);
+        const pose = new Mesh(new PlaneGeometry(0.3, 0.3), tache);
+        pose.rotation.x = -Math.PI / 2;
+        pose.position.set(x + 0.008, H + 0.002, z + 0.006);
+        reste.add(pose);
         const paire = Math.floor(i / 2);
-        if (!sommets[paire]) sommets[paire] = new Vector3(x + 0.08 - paire * 0.06, H + 0.4 - paire * 0.03, z + 0.05);
+        if (!sommets[paire]) {
+            sommets[paire] = new Vector3(x + 0.08 - paire * 0.06, H + 0.4 - paire * 0.03, z + 0.05);
+            const noeud = new Mesh(new SphereGeometry(0.0075, 12, 8), noeudMat);
+            noeud.scale.set(1, 1.7, 1);
+            noeud.position.copy(sommets[paire]);
+            fruits.add(noeud);
+        }
         const haut = sommets[paire];
         const courbe = new CatmullRomCurve3([
-            new Vector3(x, H + 0.16, z), new Vector3(x + (haut.x - x) * 0.25, H + 0.3, z + (haut.z - z) * 0.2), haut,
+            new Vector3(x, H + 0.15 * k, z), new Vector3(x + (haut.x - x) * 0.18, H + 0.26, z + (haut.z - z) * 0.15), haut,
         ]);
-        reste.add(new Mesh(new TubeGeometry(courbe, 16, 0.0055, 6, false), tigeMat));
+        fruits.add(new Mesh(new TubeGeometry(courbe, 24, 0.0048, 8, false), tigeMat));
     });
-    scene.add(reste, part);
+    // le glaçage miroir reflète les fruits : leur image renversée sous le plan du dessus, fondue, limitée au glaçage visible ;
+    // fruits et éclats se dessinent avant le glaçage, pour que le pochoir s'arrête à leur contour
+    const reflet = fruits.clone();
+    reflet.scale.y = -1;
+    reflet.position.y = 2 * H;
+    const copies = new Map();
+    reflet.traverse((o) => {
+        if (!o.isMesh) return;
+        if (!copies.has(o.material)) {
+            const m = Object.assign(o.material.clone(), {
+                transparent: true, opacity: 0.15, depthTest: false, depthWrite: false,
+                stencilWrite: true, stencilRef: 1, stencilFunc: EqualStencilFunc,
+            });
+            m.onBeforeCompile = (shader) => { // fort au contact, effacé à quelques millimètres sous le plan du glaçage
+                shader.vertexShader = shader.vertexShader
+                    .replace('#include <common>', '#include <common>\nvarying float vProfond;')
+                    .replace('#include <project_vertex>', `#include <project_vertex>\nvProfond = ${H.toFixed(3)} - (modelMatrix * vec4(transformed, 1.0)).y;`);
+                shader.fragmentShader = shader.fragmentShader
+                    .replace('#include <common>', '#include <common>\nvarying float vProfond;')
+                    .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a *= exp(-max(vProfond, 0.0) / 0.06);');
+            };
+            copies.set(o.material, m);
+        }
+        o.material = copies.get(o.material);
+    });
+    fruits.traverse((o) => { o.renderOrder = -1; });
+    reste.add(fruits, reflet);
 
+    // pistache concassée, en relief, à la place des éclats de l'image du dessus (relevés par preparer.py) ; ceux qui tombent
+    // sur la part partent avec elle
+    const surPart = ([x, z]) => Math.abs(Math.atan2(x, z)) < DEMI_PART;
+    const libres = ECLATS.filter(([x, z]) => CERISES.every(([cx, cz]) => Math.hypot(x - cx, z - cz) > 0.12));
+    const formes = formesPistache();
+    const matPistache = matierePistache(texPistache);
+    reste.add(...eclatsPistache(libres.filter((e) => !surPart(e)), 1, formes, matPistache, tache));
+    part.add(...eclatsPistache(libres.filter(surPart), 2, formes, matPistache, tache));
     const carton = new Mesh(new CylinderGeometry(1.07, 1.07, 0.018, 128), new MeshStandardMaterial({
         color: new Color().setRGB(0.8, 0.68, 0.46, SRGBColorSpace), roughness: 0.38, metalness: 0.55,
     }));
     carton.position.y = -0.009;
-    scene.add(carton);
+    // le gâteau tourne sur son carton sous une lumière fixe : glisser dessus le fait tourner, comme sur une tournette
+    const plat = new Group();
+    plat.add(reste, part, carton);
+    scene.add(plat);
     const ombre = ombreContact(encre.clone().convertLinearToSRGB());
     ombre.position.y = -0.02;
     scene.add(ombre);
 
     let largeur = 0;
     let hauteur = 0;
-    const etat = { v: 0 };
-    const cible = { v: 0, act: 0 };
+    const etat = { v: 0, tour: 0 };
+    const cible = { v: 0, act: 0, tour: 0 };
     const lisser = (t) => t * t * (3 - 2 * t);
     const vue = (v) => {
         const u = Math.min(4, v * 5);
@@ -260,6 +429,7 @@ async function monter() {
         const cote = lisser(Math.max(0, (s - 0.15) / 0.85));
         part.position.set(cote * 3.4, 0, avant * 0.62 + cote * 0.25);
         part.visible = cote < 0.999;
+        plat.rotation.y = etat.tour;
         reglages.uVoile.value = 0.15 * s;
         reglages.uBandes.value.set(...BANDES[cible.act]);
         const p = vue(etat.v);
@@ -293,10 +463,14 @@ async function monter() {
     let image = 0;
     const suivre = () => {
         image = 0;
-        const ecart = cible.v - etat.v;
         let encore = false;
+        const ecart = cible.v - etat.v;
         if (reduit || Math.abs(ecart) < 0.0006) etat.v = cible.v;
         else { etat.v += ecart * 0.14; encore = true; }
+        // sous le doigt, le gâteau suit au plus près ; relâché, il finit son mouvement en douceur
+        const ecartTour = cible.tour - etat.tour;
+        if (reduit || Math.abs(ecartTour) < 0.0005) etat.tour = cible.tour;
+        else { etat.tour += ecartTour * (tenu ? 0.35 : 0.12); encore = true; }
         dessiner();
         if (encore) image = requestAnimationFrame(suivre);
     };
@@ -305,8 +479,32 @@ async function monter() {
     bloc.addEventListener('piece:reglage', (e) => {
         cible.v = Math.min(1, Math.max(0, Number(e.detail?.valeur ?? 0)));
         cible.act = Math.min(4, Math.floor(cible.v * 5 + 0.0001));
+        // le cadran montre la coupe : le gâteau revient face à elle par le plus court chemin
+        cible.tour = Math.round(etat.tour / (Math.PI * 2)) * Math.PI * 2;
         demander();
     });
+
+    // glisser sur le gâteau le fait tourner ; au doigt, seul le glisser horizontal est pris (touch-action: pan-y, la page défile)
+    let tenu = null;
+    toile.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        tenu = { id: e.pointerId, x: e.clientX, depart: cible.tour };
+        toile.setPointerCapture(e.pointerId);
+        toile.toggleAttribute('data-tourne', true);
+    });
+    toile.addEventListener('pointermove', (e) => {
+        if (!tenu || e.pointerId !== tenu.id) return;
+        cible.tour = tenu.depart + ((e.clientX - tenu.x) / Math.max(1, largeur)) * Math.PI * 1.6;
+        demander();
+    });
+    const lacher = (e) => {
+        if (!tenu || e.pointerId !== tenu.id) return;
+        tenu = null;
+        toile.removeAttribute('data-tourne');
+        demander();
+    };
+    toile.addEventListener('pointerup', lacher);
+    toile.addEventListener('pointercancel', lacher);
 
     new ResizeObserver(([entree]) => {
         tailler(entree.contentRect.width, entree.contentRect.height);
