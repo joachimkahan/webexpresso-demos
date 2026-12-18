@@ -1,0 +1,199 @@
+@layer theme{
+@font-face{
+font-family:'Bodoni Moda';
+font-style:italic;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/bodoni-moda-469848d2f3.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:italic;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/bodoni-moda-13cf898edf.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:italic;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/bodoni-moda-469848d2f3.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:italic;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/bodoni-moda-13cf898edf.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/bodoni-moda-9edb285719.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/bodoni-moda-ad1ed94f75.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/bodoni-moda-9edb285719.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/bodoni-moda-ad1ed94f75.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:600;
+font-display:swap;
+src:url('../fonts/bodoni-moda-9edb285719.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Bodoni Moda';
+font-style:normal;
+font-weight:600;
+font-display:swap;
+src:url('../fonts/bodoni-moda-ad1ed94f75.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/manrope-ca01630a77.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:400;
+font-display:swap;
+src:url('../fonts/manrope-1a551706a8.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/manrope-ca01630a77.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:500;
+font-display:swap;
+src:url('../fonts/manrope-1a551706a8.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:700;
+font-display:swap;
+src:url('../fonts/manrope-ca01630a77.woff2') format('woff2');
+unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face{
+font-family:'Manrope';
+font-style:normal;
+font-weight:700;
+font-display:swap;
+src:url('../fonts/manrope-1a551706a8.woff2') format('woff2');
+unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{
+color-scheme:light;
+--ref-paper:oklch(0.9680 0.0170 12.00);
+--ref-ink:oklch(0.2100 0.0350 42.00);
+--ref-brand:oklch(0.5200 0.1500 14.00);
+--ref-brand2:oklch(0.6600 0.1000 125.00);
+--ref-font-display:'Bodoni Moda', Georgia, serif;
+--ref-font-body:'Manrope', sans-serif;
+--color-bg:oklch(0.9680 0.0170 12.00);
+--color-text-main:oklch(0.2100 0.0350 42.00);
+--color-primary:oklch(0.5200 0.1500 14.00);
+--color-accent:oklch(0.6600 0.1000 125.00);
+--color-surface:oklch(0.9880 0.0080 12.00);
+--color-surface-hover:oklch(0.9530 0.0170 12.00);
+--color-surface-warm:oklch(0.9250 0.0350 12.00);
+--color-text-muted:oklch(0.4200 0.0300 38.00);
+--color-primary-text:oklch(0.5200 0.1500 14.00);
+--color-inverse-bg:oklch(0.2100 0.0350 42.00);
+--color-inverse-text:oklch(0.9680 0.0170 12.00);
+--color-inverse-muted:oklch(0.7406 0.0224 12.00);
+--color-inverse-accent:oklch(0.6250 0.1500 14.00);
+--color-media-accent:oklch(0.6050 0.1500 14.00);
+--color-text-on-accent:oklch(0.9680 0.0170 12.00);
+--color-border:oklch(0.2100 0.0350 42.00 / 0.09);
+--color-border-hover:oklch(0.5200 0.1500 14.00 / 0.45);
+--color-overlay:oklch(0.1500 0.0350 42.00 / 0.78);
+--color-footer-bg:oklch(0.2100 0.0350 42.00);
+--color-footer-text:oklch(0.9680 0.0170 12.00);
+--color-footer-muted:oklch(0.7406 0.0224 12.00);
+--color-footer-accent:oklch(0.6250 0.1500 14.00);
+--color-footer-border:oklch(0.9680 0.0170 12.00 / 0.14);
+--color-on-media:oklch(1 0 0);
+--color-shadow:oklch(0 0 0);
+--color-scrim:oklch(0.156 0.005 67.4);
+--color-success:oklch(0.620 0.130 155);
+--color-danger:oklch(0.550 0.150 28);
+--color-warning:oklch(0.720 0.140 70);
+--card-bg:transparent;
+--card-border-width:0px;
+--card-shadow:none;
+--card-hover-shadow:none;
+--reveal-opacite:1;
+--reveal-opacite-titres:1;
+--reveal-deplacement:0;
+--reveal-distance-titres:0px;
+--divider-height:0px;
+--heading-tracking:-0.04em;
+--eyebrow-display:none;
+--label-case:none;
+--label-caps:all-small-caps;
+--label-espacement:0.5;
+--caption-size:1.05rem;
+--chiffres-texte:oldstyle-nums proportional-nums;
+--radius-sm:6px;
+--radius-md:12px;
+--radius-lg:20px;
+--radius-card:12px;
+--radius-pill:999px;
+--font-chasse:var(--font-body);
+}
+}
+@layer overrides{
+.aplat-teinte img { filter: none; }
+.aplat-teinte::before { display: none; }
+.aplat-teinte::after { opacity: 0.12; }
+.aplat-titre, .parcours-titre { text-transform: none; }
+.gallery-planche .galplanche-index { margin-inline: calc(-1 * clamp(16px, 2.8vw, 40px)); column-gap: 4px; }
+.gallery-planche .galplanche-etiquette { padding-inline: 16px; }
+.materials-nuancier-plateau { --mn-ratio: 800 / 520; }
+}

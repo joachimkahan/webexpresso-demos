@@ -31,6 +31,7 @@ SITES = {
     "maison-garance": ("test_25", {"0500000025": "0536491825"}),   # Bordeaux : 05 36 49 xx xx
     "atelier-vautrin": ("test_17", {"0325314872": "0353014872"}),  # Haute-Marne : 03 53 01 xx xx
     "jardins-d-orsel": ("test_29", {}),  # Nantes : déjà 02 61 91 xx xx (plage de fiction)
+    "patisserie-ombeline": ("test_31", {}),  # Strasbourg : déjà 03 53 01 xx xx (plage de fiction)
 }
 # numéros valables partout (exemple dans un champ, numéro de repli)
 NUMEROS_COMMUNS = {"0612345678": "0639980012", "0100000000": "0199000000"}

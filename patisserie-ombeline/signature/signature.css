@@ -1,0 +1,25 @@
+/* Signature de la Pâtisserie Ombeline (coupe 3D, part tirée) : canevas transparent sans cadre posé sur le plateau. */
+@property --piece-rapport {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1.5;
+}
+
+@layer signature {
+    [data-piece] .piece-signature {
+        position: relative;
+        width: 100%;
+        aspect-ratio: var(--piece-rapport);
+        overflow: clip;
+    }
+
+    [data-piece] .piece-signature-toile {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        touch-action: pan-y;
+        /* la part servie quitte le plateau par la droite : bord fondu, jamais coupé net */
+        mask-image: linear-gradient(to right, var(--color-text-main) 90%, transparent);
+    }
+}
