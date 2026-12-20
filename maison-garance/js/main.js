@@ -47,6 +47,7 @@ function quandProche(selecteur, charger) {
  * secours reste en place et le reste de la page n'est pas touché. */
 function chargerModele(modele, enEchec) {
     if (!modele || (modele.hasAttribute('data-scene-3d') && (appareilModeste() || !webglDisponible()))) return false;
+    if (modele.hasAttribute('data-scene-calques') && (navigator.connection?.saveData || !webglDisponible())) return false; // D-591
     const declares = modele.content;
     const lancer = () => declares.querySelectorAll('script[src]').forEach((s) => {
         const module = document.createElement('script');
@@ -70,7 +71,8 @@ function chargerModele(modele, enEchec) {
 }
 
 /** Appareil modeste (LOT-127, D-295) : économie de données demandée, peu de mémoire ou peu de cœurs. Une scène 3D n'y démarre
- * pas : l'image de secours reste (une scène 2D, plus légère, se charge). */
+ * pas : l'image de secours reste (une scène 2D, plus légère, se charge). Une scène en calques (D-591) y démarre et se dessine moins
+ * finement ; elle reste à l'image de secours sans WebGL 2 ou quand le visiteur demande d'économiser ses données. */
 function appareilModeste() {
     const n = navigator;
     return Boolean(n.connection && n.connection.saveData) || (n.deviceMemory || 8) < 4 || (n.hardwareConcurrency || 8) <= 2;

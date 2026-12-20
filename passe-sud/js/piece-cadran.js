@@ -242,6 +242,27 @@ function monter(section) {
         regler(nouvelle);
     });
 
+    // la liste de la fiche commande aussi la scène (D-595) : le nom de chaque étape devient un bouton (clavier : Tab puis Entrée) et
+    // toute la ligne répond au clic ; même boîte que le texte qu'il remplace, la fiche ne bouge pas
+    const boutons = elements.map((li, k) => {
+        const nom = li.querySelector('.piece-etape-nom');
+        if (!nom) return null;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'piece-etape-bouton';
+        nom.replaceWith(b);
+        b.append(nom);
+        b.dataset.i = String(k);
+        return b;
+    });
+    const choisir = (e) => {
+        const li = e.target.closest('li');
+        const k = elements.indexOf(li);
+        if (k < 0) return;
+        regler(etapes[k].seuil);
+    };
+    liste.addEventListener('click', choisir);
+
     bloc.prepend(fond); // sous la scène (piece-cadran.css : z-index -1 dans le bloc isolé)
     bloc.append(cadran); // en surimpression dans le bloc de la scène : sa hauteur ne change pas
     const taille = new ResizeObserver(mesurer);
@@ -258,6 +279,8 @@ function monter(section) {
         taille.disconnect();
         cadran.remove();
         fond.remove();
+        liste.removeEventListener('click', choisir);
+        boutons.forEach((b) => b?.replaceWith(...b.childNodes)); // la liste redevient un texte : la scène n'est plus là pour répondre
         sansSaut(section, () => {
             section.removeAttribute('data-cadran');
             section.removeAttribute('data-cadran-attendu');

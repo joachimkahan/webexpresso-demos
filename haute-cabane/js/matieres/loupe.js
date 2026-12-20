@@ -102,6 +102,23 @@ export function init(section) {
     });
     section.querySelectorAll('.materials-loupe-fleche').forEach((b) => b.addEventListener('click', () => montrer(courante + Number(b.dataset.pas || 1))));
 
+    // à partir de 900 px, les noms tiennent sur une ligne qui glisse de côté (D-611) : bord droit fondu tant qu'il reste des noms à voir, nom choisi amené en vue
+    if (groupe) {
+        const marquer = () => {
+            groupe.toggleAttribute('data-deborde', groupe.scrollWidth > groupe.clientWidth + 1);
+            groupe.toggleAttribute('data-fin', groupe.scrollLeft + groupe.clientWidth >= groupe.scrollWidth - 2);
+        };
+        if ('ResizeObserver' in window) new ResizeObserver(marquer).observe(groupe);
+        groupe.addEventListener('scroll', marquer, { passive: true });
+        marquer();
+        section.addEventListener('click', (e) => {
+            if (!e.target.closest('.materials-loupe-nom, .materials-loupe-fleche') || !groupe.hasAttribute('data-deborde')) return;
+            const b = noms[courante], r = b.getBoundingClientRect(), q = groupe.getBoundingClientRect();
+            const ecart = r.left < q.left + 28 ? r.left - q.left - 28 : r.right > q.right - 28 ? r.right - q.right + 28 : 0;
+            if (ecart) groupe.scrollBy({ left: ecart, behavior: reduit.matches ? 'auto' : 'smooth' });
+        });
+    }
+
     if (carre) {
         // un seul déplacement par image : les mouvements du pointeur s'accumulent, appliqués au prochain rafraîchissement
         let demande = null;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Fichier généré par outils/build_site.py depuis content/site.json et src/templates : ne pas modifier à la main. Empreinte : 9bf8b694fc06965b -->
+<!-- Fichier généré par outils/build_site.py depuis content/site.json et src/templates : ne pas modifier à la main. Empreinte : 5c6d4ae1addc6df5 -->
 <html lang="fr" data-mouvement="ample">
 <head>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zKeMcAjVYXvVoV0tM82oslBQECxFyR4KMDFbzhR1f7Y='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
@@ -439,78 +439,79 @@
         </div>
     </div>
 
-    <section id="venir" data-section="practicalInfo" class="l-section venir" data-variant="ledger" data-tone="ink" data-align="start">
+    <section id="venir" data-section="practicalInfo" class="l-section" data-variant="ledger" data-tone="ink" data-align="start">
 
-        <div class="venir-grille">
-            <figure class="venir-photo">
-                <img src="media/client/allee-brume-1280w.webp" srcset="media/client/allee-brume-640w.webp 640w, media/client/allee-brume-1280w.webp 1280w, media/client/allee-brume.webp 1920w" sizes="(min-width: 1025px) 42vw, 100vw" width="1920" height="1440" alt="Allée de campagne dans la brume du matin" loading="lazy" decoding="async">
-            </figure>
-            <div class="venir-corps">
+        <div class="l-container">
 
-                <h2 class="venir-titre">Venir à l’écurie</h2>
+            <h2 class="infos-registre-h2">Venir à l’écurie</h2>
 
-                <p class="venir-intro">Les visites se font sur rendez-vous, de préférence le matin, quand l’écurie est la plus calme.</p>
+            <p class="infos-registre-statut">Visites sur rendez-vous</p>
 
-                <div class="venir-contact">
+            <div class="l-split infos-registre">
+                <div class="infos-registre-heures" data-horaires="{&quot;fuseau&quot;:&quot;Europe/Paris&quot;,&quot;semaine&quot;:[{&quot;jours&quot;:[0,1,2,3,4,5],&quot;plages&quot;:[],&quot;etat&quot;:&quot;rdv&quot;},{&quot;jours&quot;:[6],&quot;plages&quot;:[],&quot;etat&quot;:&quot;ferme&quot;}],&quot;fermetures&quot;:[{&quot;du&quot;:&quot;2026-12-25&quot;,&quot;au&quot;:&quot;2026-12-25&quot;,&quot;libelle&quot;:&quot;Noël&quot;},{&quot;du&quot;:&quot;2027-01-01&quot;,&quot;au&quot;:&quot;2027-01-01&quot;,&quot;libelle&quot;:&quot;Jour de l’An&quot;}]}" data-ui="{&quot;statutOuvert&quot;:&quot;Ouvert maintenant, jusqu’à {heure}&quot;,&quot;statutOuvreAujourdhui&quot;:&quot;Fermé pour l’instant, ouvre à {heure}&quot;,&quot;statutOuvreLe&quot;:&quot;Fermé, ouvre {date} à {heure}&quot;,&quot;statutFermeJusqua&quot;:&quot;Fermé jusqu’au {date} inclus&quot;,&quot;statutRendezVous&quot;:&quot;Sur rendez-vous aujourd’hui&quot;,&quot;bandeTitre&quot;:&quot;Les 14 prochains jours&quot;,&quot;aujourdhui&quot;:&quot;aujourd’hui&quot;,&quot;jourOuvert&quot;:&quot;ouvert&quot;,&quot;jourFerme&quot;:&quot;fermé&quot;,&quot;jourFermeture&quot;:&quot;fermeture exceptionnelle&quot;,&quot;jourRendezVous&quot;:&quot;sur rendez-vous&quot;}">
+                    <h3 class="infos-registre-titre">Horaires de l’écurie</h3>
+                    <p class="horaires-statut" data-horaires-statut role="status" aria-live="polite"></p>
+                    <dl class="l-list infos-registre-tableau" data-rule="line">
 
-                    <div class="venir-bloc">
-                        <span class="venir-etiquette">Téléphone</span>
-                        <a id="info-phone" class="venir-telephone" href="tel:0261915506">02 61 91 55 06</a>
+                        <div class="infos-registre-ligne">
+                            <dt>Du lundi au samedi</dt>
+                            <dd>Sur rendez-vous</dd>
+                        </div>
+
+                        <div class="infos-registre-ligne">
+                            <dt>Dimanche</dt>
+                            <dd class="hours-closed">Fermé aux visites</dd>
+                        </div>
+
+                    </dl>
+
+                    <div class="horaires-fermetures">
+                        <h4 class="horaires-sous-titre">Fermetures exceptionnelles</h4>
+                        <ul>
+
+                            <li>le 25 décembre 2026 : Noël</li>
+
+                            <li>le 1er janvier 2027 : Jour de l’An</li>
+
+                        </ul>
                     </div>
 
-                    <div class="venir-bloc">
-                        <span class="venir-etiquette">Adresse</span>
-                        <a id="info-address" class="venir-adresse" href="https://www.google.com/maps/search/?api=1&query=Les%20Brumes%2C%2061130%20Bell%C3%AAme%20(Orne)" target="_blank" rel="noopener noreferrer">Les Brumes, 61130 Bellême (Orne)</a>
+                    <div class="horaires-bande-bloc" data-horaires-bande hidden>
+                        <h4 class="horaires-sous-titre">Les 14 prochains jours</h4>
+                        <ol class="horaires-bande"><li><span class="jour-date">&nbsp;(aujourd’hui)</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li><li><span class="jour-date">&nbsp;</span><span class="jour-etat">&nbsp;</span></li></ol>
+                    </div>
+
+                    <p class="infos-registre-remarque">Visites entre 8 h et 18 h, sur rendez-vous, de préférence le matin. Les randonnées partent à 9 h 30 ou à 14 h, sur réservation.</p>
+
+                </div>
+
+                <div class="infos-registre-lieu">
+
+                    <div class="infos-registre-adresse">
+                        <span class="infos-registre-etiquette">Adresse</span>
+                        <a id="info-address" class="infos-registre-valeur" href="https://www.google.com/maps/search/?api=1&query=Les%20Brumes%2C%2061130%20Bell%C3%AAme%20(Orne)" target="_blank" rel="noopener noreferrer">Les Brumes, 61130 Bellême (Orne)</a>
                         <span class="copie">
                             <button type="button" class="btn-copier" data-action="copier" data-texte="Les Brumes, 61130 Bellême (Orne)" data-fait="Adresse copiée" aria-label="Copier l’adresse"><span class="btn-copier-libelle">Copier</span><span class="btn-copier-fait" aria-hidden="true">Copié</span></button>
                             <span class="copie-etat" role="status" aria-live="polite"></span>
                         </span>
                     </div>
 
-                </div>
-                <div class="venir-details">
-                    <div class="venir-horaires" data-horaires="{&quot;fuseau&quot;:&quot;Europe/Paris&quot;,&quot;semaine&quot;:[{&quot;jours&quot;:[0,1,2,3,4,5],&quot;plages&quot;:[],&quot;etat&quot;:&quot;rdv&quot;},{&quot;jours&quot;:[6],&quot;plages&quot;:[],&quot;etat&quot;:&quot;ferme&quot;}],&quot;fermetures&quot;:[{&quot;du&quot;:&quot;2026-12-25&quot;,&quot;au&quot;:&quot;2026-12-25&quot;,&quot;libelle&quot;:&quot;Noël&quot;},{&quot;du&quot;:&quot;2027-01-01&quot;,&quot;au&quot;:&quot;2027-01-01&quot;,&quot;libelle&quot;:&quot;Jour de l’An&quot;}]}" data-ui="{&quot;statutOuvert&quot;:&quot;Ouvert maintenant, jusqu’à {heure}&quot;,&quot;statutOuvreAujourdhui&quot;:&quot;Fermé pour l’instant, ouvre à {heure}&quot;,&quot;statutOuvreLe&quot;:&quot;Fermé, ouvre {date} à {heure}&quot;,&quot;statutFermeJusqua&quot;:&quot;Fermé jusqu’au {date} inclus&quot;,&quot;statutRendezVous&quot;:&quot;Sur rendez-vous aujourd’hui&quot;,&quot;bandeTitre&quot;:&quot;Les 14 prochains jours&quot;,&quot;aujourdhui&quot;:&quot;aujourd’hui&quot;,&quot;jourOuvert&quot;:&quot;ouvert&quot;,&quot;jourFerme&quot;:&quot;fermé&quot;,&quot;jourFermeture&quot;:&quot;fermeture exceptionnelle&quot;,&quot;jourRendezVous&quot;:&quot;sur rendez-vous&quot;}">
-                        <h3 class="venir-sous-titre">Horaires de l’écurie</h3>
-                        <dl class="venir-tableau">
-
-                            <div class="venir-ligne">
-                                <dt>Du lundi au samedi</dt>
-                                <dd>Sur rendez-vous</dd>
-                            </div>
-
-                            <div class="venir-ligne">
-                                <dt>Dimanche</dt>
-                                <dd class="hours-closed">Fermé aux visites</dd>
-                            </div>
-
-                            <div class="venir-ligne venir-ligne-ferme">
-                                <dt>25 décembre 2026</dt>
-                                <dd>Noël, fermé</dd>
-                            </div>
-
-                            <div class="venir-ligne venir-ligne-ferme">
-                                <dt>1er janvier 2027</dt>
-                                <dd>Jour de l’An, fermé</dd>
-                            </div>
-
-                        </dl>
-
-                        <p class="venir-note">Visites entre 8 h et 18 h, sur rendez-vous, de préférence le matin. Les randonnées partent à 9 h 30 ou à 14 h, sur réservation.</p>
-
+                    <div class="infos-registre-adresse">
+                        <span class="infos-registre-etiquette">Téléphone</span>
+                        <a id="info-phone" class="infos-registre-valeur" href="tel:0261915506">02 61 91 55 06</a>
                     </div>
 
-                    <div class="venir-acces">
-                        <h3 class="venir-sous-titre">Où nous trouver</h3>
-                        <ul class="venir-zones">
+                    <h3 class="infos-registre-titre">Où nous trouver</h3>
+                    <ul class="l-cluster infos-registre-zones">
 
-                            <li>Stationnement du van dans la cour, devant les boxes</li>
+                        <li>Stationnement du van dans la cour, devant les boxes</li>
 
-                            <li>Dernier village avant l’écurie : Bellême, puis un chemin de terre sur deux kilomètres</li>
+                        <li>Dernier village avant l’écurie : Bellême, puis un chemin de terre sur deux kilomètres</li>
 
-                        </ul>
-                    </div>
+                    </ul>
 
                 </div>
+
             </div>
         </div>
     </section>

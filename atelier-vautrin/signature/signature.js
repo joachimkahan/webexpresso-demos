@@ -372,16 +372,21 @@ async function monter() {
         bloc.dataset.signature = 'secours';
     });
 
+    // matières préparées par la carte graphique en tâche de fond, l'image de secours encore à l'écran : compilées au premier dessin,
+    // elles bloquaient la page un demi-seconde au téléphone (mesure du 18/12/2026, D-600)
+    posee.position.y = repos + poserPieces(valeur);
+    await rendu.compileAsync(scene, camera);
     conteneur.append(toile);
     secours.replaceWith(conteneur);
     const { width, height } = toile.getBoundingClientRect();
     tailler(width, height);
     dessiner();
     bloc.dataset.signature = 'prete';
-    // les reflets viennent après la première image : ils coûtent une préparation à la carte graphique
-    const poserReflets = () => {
+    // les reflets viennent après la première image : ils changent les matières, préparées de nouveau en tâche de fond
+    const poserReflets = async () => {
         scene.environment = reflets(violet);
         scene.environmentIntensity = 0.9;
+        await rendu.compileAsync(scene, camera);
         dessiner();
     };
     if ('requestIdleCallback' in window) requestIdleCallback(poserReflets, { timeout: 1500 });
