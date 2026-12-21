@@ -4,6 +4,15 @@
 export function init(section) {
     const seg = section.querySelector('.services-bascule-seg');
     const radios = seg ? [...seg.querySelectorAll('input[type="radio"]')] : [];
+    // « à partir de N € » : les mots en petit au-dessus du montant, qui garde sa taille sans déborder de la carte (LOT-180)
+    section.querySelectorAll('.services-bascule-prix b').forEach((b) => {
+        const m = b.textContent.trim().match(/^(\D+?)\s*(\d[\d\s.,]*€.*)$/);
+        if (!m) return;
+        const mots = document.createElement('small');
+        mots.className = 'services-bascule-depart';
+        mots.textContent = `${m[1]} `;
+        b.replaceChildren(mots, m[2]);
+    });
     section.classList.add('is-pret');
     if (!radios.length) return;
     const reduit = matchMedia('(prefers-reduced-motion: reduce)');

@@ -5,7 +5,11 @@ const MODULES = {
   'aquarelle': () => import('./infos/aquarelle.js'),
   'reperes': () => import('./infos/reperes.js'),
   'vivant': () => import('./infos/vivant.js'),
-  'lieux': () => import('./infos/lieux.js')
+  'lieux': () => import('./infos/lieux.js'),
+  'bon': () => import('./infos/bon.js'),
+  'visite': () => import('./infos/visite.js'),
+  'panneau': () => import('./infos/panneau.js'),
+  'depliant': () => import('./infos/depliant.js')
 };
 
 export function initInfos() {

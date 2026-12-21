@@ -63,13 +63,18 @@ export function init(pied) {
     revele();
   }
 
+  /* le pied ne se cale derrière la page qu'au premier défilement : posé dès l'arrivée, il se trouve sous le premier écran, et le
+     navigateur compte son grand nom, invisible, comme dernier élément affiché (LCP à 5,5 s au lieu de 2,2 s sur test_35, D-618) */
+  let defile = window.scrollY > 0;
+
   function revele() {
     pied.classList.remove('gn-revele');
-    const ok = large.matches && !reduit.matches && document.documentElement.dataset.mouvement !== 'aucun' && pied.offsetHeight <= window.innerHeight;
+    const ok = defile && large.matches && !reduit.matches && document.documentElement.dataset.mouvement !== 'aucun' && pied.offsetHeight <= window.innerHeight;
     pied.classList.toggle('gn-revele', ok);
   }
 
   ajuste();
+  if (!defile) window.addEventListener('scroll', () => { defile = true; revele(); }, { passive: true, once: true });
   if (document.fonts) {
     const st = getComputedStyle(nom);
     if (document.fonts.load) document.fonts.load(st.fontWeight + ' 100px ' + st.fontFamily, nom.textContent).then(ajuste).catch(() => {});

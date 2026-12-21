@@ -114,7 +114,7 @@ function indexLieux(bloc) {
     bloc.setAttribute('data-pret', '');
 }
 
-/** planche : une case ouvre sa planche à la place de la grille ; Fermer ou Échap referme et rend le focus à la case. Chaque photo de
+/** planche : le nom d'une case ouvre sa planche à la place de la grille (la photo, elle, s'agrandit : dialogs.js) ; Fermer ou Échap referme et rend le focus à la case. Chaque photo de
  * planche prend la proportion de son fichier, pour que les deux colonnes finissent à la même hauteur sans blanc. */
 function planche(bloc) {
     const liens = [...bloc.querySelectorAll('[data-galerie-ouvrir]')];
@@ -164,7 +164,12 @@ function planche(bloc) {
             liens[(i + pas + liens.length) % liens.length].focus();
         });
     });
-    bloc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouverte) { e.preventDefault(); refermer(); } });
+    // Échap avec une photo agrandie par-dessus : la fenêtre se referme seule, la planche reste ouverte
+    bloc.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !ouverte || document.querySelector('dialog[open]')) return;
+        e.preventDefault();
+        refermer();
+    });
     bloc.setAttribute('data-pret', '');
 }
 
@@ -177,7 +182,9 @@ function series(bloc) {
         pieces: [...s.querySelectorAll('.series-piece')].map((p) => {
             const img = p.querySelector('img');
             return {
-                src: img.currentSrc || img.getAttribute('src'),
+                src: img.getAttribute('src'),
+                largeur: img.getAttribute('width') || '',
+                hauteur: img.getAttribute('height') || '',
                 srcset: img.getAttribute('srcset') || '',
                 alt: img.getAttribute('alt') || '',
                 nom: p.querySelector('.series-piece-nom')?.textContent.trim() || '',
@@ -192,6 +199,7 @@ function series(bloc) {
     const onglets = $('onglets');
     const vignettes = $('vignettes');
     const image = $('image');
+    const agrandir = image.closest('[data-galerie-agrandir]');
     const compteur = $('compteur');
     const libellePiece = compteur.dataset.libellePiece || 'Pièce';
     const libelleSur = compteur.dataset.libelleSur || 'sur';
@@ -261,6 +269,12 @@ function series(bloc) {
             image.src = pc.src;
             if (pc.srcset) { image.srcset = pc.srcset; image.sizes = '(min-width: 821px) 38vw, 100vw'; } else image.removeAttribute('srcset');
             image.alt = pc.alt;
+            if (pc.largeur && pc.hauteur) { image.setAttribute('width', pc.largeur); image.setAttribute('height', pc.hauteur); } else { image.removeAttribute('width'); image.removeAttribute('height'); }
+            if (agrandir) {
+                agrandir.dataset.url = pc.src;
+                agrandir.dataset.alt = pc.alt;
+                agrandir.setAttribute('aria-label', `${agrandir.dataset.libelle || ''} : ${pc.alt || pc.nom}`);
+            }
             image.classList.remove('est-change');
         };
         if (premier || reduit()) { poser(); return; }

@@ -107,11 +107,11 @@ function chargerSignature() {
     }
 }
 
-/** Bandeau défilant (LOT-96, critère WCAG de mise en pause) et dérive de la photo du Comptoir, du Panneau, de la Fenêtre, du Grand Nom et des Colonnes (LOT-139) : le bouton arrête et
+/** Bandeau défilant (LOT-96, critère WCAG de mise en pause) et dérive de la photo du Comptoir, de la Fenêtre, du Grand Nom et des Colonnes (LOT-139) : le bouton arrête et
  * relance le mouvement ; le focus dans la zone l'arrête aussi (CSS : :focus-within) ; hors de l'écran il est mis en pause, ce qui
  * économise des images. Le CSS lit data-pause et data-hors-ecran. Écrit ici et non dans un module à part : une requête de plus au
  * chargement coûtait 300 ms de LCP. */
-document.querySelectorAll('.ticker-zone, .hero-comptoir, .hero-panneau, .hero-fenetre, .hero-grand-nom, .hero-colonnes').forEach((zone) => {
+document.querySelectorAll('.ticker-zone, .hero-comptoir, .hero-fenetre, .hero-grand-nom, .hero-colonnes').forEach((zone) => {
     const bouton = zone.querySelector('.ticker-pause, .hero-pause');
     if (bouton) {
         bouton.hidden = false;

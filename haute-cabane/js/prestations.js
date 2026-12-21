@@ -9,6 +9,7 @@ const MODULES = {
   inventaire: () => import('./prestations/inventaire.js'),
   bascule: () => import('./prestations/bascule.js'),
   estimation: () => import('./prestations/estimation.js'),
+  note: () => import('./prestations/note.js'),
 };
 
 export function initPrestations() {
